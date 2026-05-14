@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: companion-hub-ai-api
+    env: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: companion-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: COMPANION_DATA_DIR
+        value: /data
